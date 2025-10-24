@@ -416,3 +416,40 @@ button:active {
         min-width: auto;
     }
 }
+
+/* === REGRAS PARA TELAS PEQUENAS (Mobile) === */
+@media only screen and (max-width: 768px) {
+    .game-wrapper {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .game-board {
+        order: 2; /* Coloca o tabuleiro depois do painel lateral */
+    }
+
+    .side-panel {
+        order: 1;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .controls {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .controls button {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* === AJUSTES GLOBAIS PARA O CANVAS === */
+#board {
+    display: block;
+    max-width: 100%; /* Impede que o canvas ultrapasse a tela */
+    height: auto;
+}

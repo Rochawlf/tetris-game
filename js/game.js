@@ -118,6 +118,46 @@ class TetrisGame {
                 this.hideGameOverMessage();
             }
         });
+
+        // Controles de Toque
+        this.canvas.addEventListener('touchstart', (event) => {
+            if (this.gameOver || this.isPaused) return;
+            event.preventDefault(); // Evita a rolagem da página
+
+            const touch = event.touches[0];
+            const rect = this.canvas.getBoundingClientRect();
+
+            // Calcula a posição do toque relativa ao canvas
+            const touchX = touch.clientX - rect.left;
+            const touchY = touch.clientY - rect.top;
+
+            // Define as áreas de controle (ajuste conforme necessário)
+            if (touchX < this.canvas.width / 2) {
+                // Lado ESQUERDO: Rotaciona a peça
+                this.rotate();
+            } else {
+                // Lado DIREITO: Faz a peça cair rapidamente (Hard Drop)
+                this.hardDrop();
+            }
+        });
+
+        // Controle de arrastar para esquerda/direita
+        this.canvas.addEventListener('touchmove', (event) => {
+            if (this.gameOver || this.isPaused) return;
+            event.preventDefault();
+
+            const touch = event.touches[0];
+            const rect = this.canvas.getBoundingClientRect();
+            const touchX = touch.clientX - rect.left;
+
+            // Lógica simples para movimento lateral durante o arraste
+            // (Você pode refinar isso para ser mais sensível)
+            if (touchX < this.canvas.width / 3) {
+                this.moveLeft();
+            } else if (touchX > (this.canvas.width / 3) * 2) {
+                this.moveRight();
+            }
+        });
     }
 
     // Atualiza o texto do botão de pausa
@@ -127,16 +167,16 @@ class TetrisGame {
     }
 
     // Mostra mensagem de game over
-     showGameOverMessage() {
+    showGameOverMessage() {
         // Atualiza as estatísticas finais
         this.finalScoreElement.textContent = this.score;
         this.finalLevelElement.textContent = this.level;
         this.finalLinesElement.textContent = this.lines;
-        
+
         // Mostra o modal
         this.gameOverModal.classList.remove('hidden');
         this.gameOverModal.classList.add('shake');
-        
+
         // Remove a animação após terminar
         setTimeout(() => {
             this.gameOverModal.classList.remove('shake');
@@ -491,12 +531,12 @@ class TetrisGame {
         this.currentPiece = null;
         this.nextPiece = null;
         this.dropCounter = 0;
-        
+
         this.hideGameOverMessage();
         this.updatePauseButton();
         this.createNewPiece();
         this.updateDisplay();
-        
+
         console.log('Jogo reiniciado!');
     }
 }
