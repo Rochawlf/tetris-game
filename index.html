@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris em JavaScript</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Video de Background -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video">
+            <source src="assets/background.mp4" type="video/mp4">
+            <source src="assets/background.webm" type="video/webm">
+            Seu navegador não suporta vídeos HTML5.
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <div class="game-container">
+        <h1>TETRIS</h1>
+        
+        <div class="game-wrapper">
+            <!-- Tabuleiro principal -->
+            <div class="game-board">
+                <canvas id="board" width="300" height="600"></canvas>
+            </div>
+            
+            <!-- Painel lateral de informações -->
+            <div class="side-panel">
+                <div class="next-piece">
+                    <h3>Próxima Peça</h3>
+                    <canvas id="next-piece" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="score-board">
+                    <div class="score">Pontuação: <span id="score">0</span></div>
+                    <div class="level">Nível: <span id="level">1</span></div>
+                    <div class="lines">Linhas: <span id="lines">0</span></div>
+                </div>
+                
+                <div class="controls">
+                    <button id="start-btn">Iniciar Jogo</button>
+                    <button id="pause-btn">Pausar</button>
+                    <button id="restart-btn">🔄 Reiniciar</button>
+                    <!-- <button id="bg-toggle">⏸️ Fundo</button> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensagem de Game Over Centralizada -->
+    <div id="game-over-modal" class="game-over-modal hidden">
+        <div class="game-over-content">
+            <div class="game-over-header">
+                <h2>🎮 GAME OVER</h2>
+            </div>
+            <div class="game-over-body">
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="stat-label">Pontuação Final:</span>
+                        <span class="stat-value" id="final-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Nível Alcançado:</span>
+                        <span class="stat-value" id="final-level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Linhas Concluídas:</span>
+                        <span class="stat-value" id="final-lines">0</span>
+                    </div>
+                </div>
+                <div class="game-over-message">
+                    <p>Que tal tentar novamente?</p>
+                </div>
+            </div>
+            <div class="game-over-footer">
+                <button id="restart-after-gameover" class="restart-btn">🔄 Jogar Novamente</button>
+                <button id="close-gameover" class="close-btn">✕ Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/constants.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
